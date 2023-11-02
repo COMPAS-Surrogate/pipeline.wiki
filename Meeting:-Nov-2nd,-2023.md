@@ -29,11 +29,11 @@ All repos here: https://github.com/COMPAS-Surrogate/
 
 ## COMPAS surrogate results
 
-Without incorporating LnL uncertainty, results "look" ok, but validation error is high (overfitting)
+- Without incorporating LnL uncertainty, results "look" ok, but the validation error is high (overfitting)
 ![](https://avivajpeyi.github.io/compas_al_expts/_images/sampling_summary.png)
 
-Currently, the LnL + unc surrogate has a high training error (even with some random points) 
-Something is going wrong in the GP surrogate model.
+- LnL + unc surrogate has a high training error (even with some random points) 
+- **Something is going wrong in the GP surrogate model.**
 
 ## GP with uncertain inputs
 
