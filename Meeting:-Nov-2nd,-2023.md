@@ -5,6 +5,18 @@ Things to discuss:
 
 
 
+
+## Code overview
+
+All repos here: https://github.com/COMPAS-Surrogate/
+
+- LnL computer:
+    - Generates training data (runs cosmic-int, saves matrices, computes LnL)
+    - Generate matrices with `make_detection_matricies --aSF 0.1 --dSf ...`
+    - Or `make_detection_matricies --param_csv data.csv`
+    - After, `compute_lnl --detection-matrices matrices.hdf --data universe.hdf`
+
+
 ## COMPAS surrogate results
 
 Without incorporating LnL uncertainty, results "look" ok, but validation error is high (overfitting)
