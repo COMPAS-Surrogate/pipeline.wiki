@@ -15,7 +15,17 @@ All repos here: https://github.com/COMPAS-Surrogate/
     - Generate matrices with `make_detection_matricies --aSF 0.1 --dSf ...`
     - Or `make_detection_matricies --param_csv data.csv`
     - After, `compute_lnl --detection-matrices matrices.hdf --data universe.hdf`
+    - **QS: Maybe just save LnL, don't bother saving matrices?**
+    - **TODO: add in slurm generator** 
 
+- LnL surrogate:
+    - Contains surrogate models (GPFlow, SklearnGP, SklearnMLP, TfDNN) 
+    - Contains acquisition-functions (not working for more than 1D atm) 
+
+- Pipeline:
+   - Will contain slurm pipeline builder for N repetitions of `Compute + Surrogate + acquisition`  
+   - Currently contains bunch of python manual testing workflows
+   
 
 ## COMPAS surrogate results
 
