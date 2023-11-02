@@ -1,8 +1,11 @@
 Things to discuss:
-- [COMPAS surrogate results (no bayesian optimiazation, no uncertainty)](https://avivajpeyi.github.io/compas_al_expts/compas_al/ml_training_and_inference.html)
-- GP with uncertain inputs (1d works, 2d not so great...)
-- Acquisition function
+- [COMPAS surrogate results](#compas-surrogate-results)
+- [GP with uncertain inputs](#gp-with-uncertain-inputs)
+- [Acquisition function](#acquisition-functions)
 
+
+
+## COMPAS surrogate results
 
 
 ## Acquisition functions: 
