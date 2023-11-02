@@ -91,23 +91,3 @@ Instead of coding our [own](https://avivajpeyi.github.io/compas_al_expts/al_and_
 
 
 
-
-
-![gpflow_quadratic_uncFalse_n20](https://github.com/COMPAS-Surrogate/pipeline/assets/15642823/89ea204f-a264-4052-9300-9bb1d4645489)
-![gpflow_quadratic_uncFalse_n50](https://github.com/COMPAS-Surrogate/pipeline/assets/15642823/f53d0e91-d6e3-459f-8d0d-aef7b26de19b)
-![gpflow_quadratic_uncTrue_n20](https://github.com/COMPAS-Surrogate/pipeline/assets/15642823/0b2592b0-4fba-400b-ac24-2188975e9edb)
-![gpflow_quadratic_uncTrue_n50](https://github.com/COMPAS-Surrogate/pipeline/assets/15642823/9ffc37e3-5c4d-469b-b24e-707efb95f60c)
-![sklearngp_quadratic_uncFalse_n10](https://github.com/COMPAS-Surrogate/pipeline/assets/15642823/323f0314-48d8-4a7f-83e8-d75f4926cc86)
-![sklearngp_quadratic_uncFalse_n20](https://github.com/COMPAS-Surrogate/pipeline/assets/15642823/7de0802d-6a6a-4a53-8717-5a4747cad7fa)
-![sklearngp_quadratic_uncFalse_n50](https://github.com/COMPAS-Surrogate/pipeline/assets/15642823/5288cc0a-b8af-4f60-80e4-898132ad7bf4)
-![sklearngp_quadratic_uncTrue_n10](https://github.com/COMPAS-Surrogate/pipeline/assets/15642823/06e43236-799b-466c-82b0-926db2929e5d)
-![sklearngp_quadratic_uncTrue_n20](https://github.com/COMPAS-Surrogate/pipeline/assets/15642823/5ed213c3-09fd-4202-b747-763266bc5742)
-![sklearngp_quadratic_uncTrue_n50](https://github.com/COMPAS-Surrogate/pipeline/assets/15642823/190db3ab-8bba-44cb-b48e-bdac55e54ab3)
-
-![gpflow_n10](https://github.com/COMPAS-Surrogate/pipeline/assets/15642823/018f9aee-920e-4f08-9f62-9fdd2f66fc31)
-![gpflow_n25](https://github.com/COMPAS-Surrogate/pipeline/assets/15642823/73a183fd-27e1-4740-95b6-5636dba45b50)
-![gpflow_n50](https://github.com/COMPAS-Surrogate/pipeline/assets/15642823/da49c8ae-6980-4d1d-b9a7-157370c24f96)
-![sklearngp_n10](https://github.com/COMPAS-Surrogate/pipeline/assets/15642823/5b47f8e4-63fb-472c-a998-a3c3d100f8d0)
-![sklearngp_n25](https://github.com/COMPAS-Surrogate/pipeline/assets/15642823/b7920b37-f715-4381-a07b-f0b8b956b818)
-![sklearngp_n50](https://github.com/COMPAS-Surrogate/pipeline/assets/15642823/8e3aae40-670f-4851-a1f0-b3e0dbf04d1c)
-
