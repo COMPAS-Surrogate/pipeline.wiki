@@ -7,8 +7,8 @@
 * QUESTIONS:
     * Multiple dimension acquisition function?
     * Go over params to be used--> ["aSF", "dSF", "mu_z", "sigma_z"]??
-          * https://www.praescientem.com.au/publications/Riley_2023_ApJ_950_80.pdf
-          * it should be mu0 sigma0 
+        * https://www.praescientem.com.au/publications/Riley_2023_ApJ_950_80.pdf
+        * it should be mu0 sigma0 
     * Ask about using posteriors vs list of 'delta' functions of Mc-Z mock observations
     * Ilya's suggestion for faster bootstraps? 
     * code design for acquisition functions for generalized models? Where should this code live? 
