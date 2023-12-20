@@ -3,7 +3,7 @@
 * Chayan, Jeff, Avi chat about project + bring Chayan up to speed
 * [Slides from COMPAS group meeting](https://docs.google.com/presentation/d/1qQsZRgjjdnA3l-NnkThWMDxUIcRqqTkz7JjWKe4j9p8/edit?usp=sharing)
 
-*** Action items:**
+**Action items**
 * Add chayan to https://github.com/COMPAS-Surrogate (need Chayan's username etc)
 * chayan to investigate TFprobability, etc as surrogate options
 * Avi to make an example of the 
