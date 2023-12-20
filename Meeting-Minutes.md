@@ -1,3 +1,14 @@
+# Dec 20, 2023
+
+* Chayan, Jeff, Avi chat about project + bring Chayan up to speed
+* [Slides from COMPAS group meeting](https://docs.google.com/presentation/d/1qQsZRgjjdnA3l-NnkThWMDxUIcRqqTkz7JjWKe4j9p8/edit?usp=sharing)
+
+*** Action items:**
+* Add chayan to https://github.com/COMPAS-Surrogate (need Chayan's username etc)
+* chayan to investigate TFprobability, etc as surrogate options
+* Avi to make an example of the 
+
+
 # Dec 15, 2023
 
 * Avi's main progress Dec 12-14:
@@ -108,6 +119,54 @@ Instead of coding our [own](https://avivajpeyi.github.io/compas_al_expts/al_and_
 <img width="592" alt="Screen Shot 2023-11-02 at 12 22 07 pm" src="https://github.com/COMPAS-Surrogate/pipeline/assets/15642823/7425ebae-895a-4e1d-ab3c-a550171dd551">
 <img width="609" alt="Screen Shot 2023-11-02 at 12 21 58 pm" src="https://github.com/COMPAS-Surrogate/pipeline/assets/15642823/06f9724b-ac78-4d2c-9098-033da4c5cfaf">
 
+
+# Oct 3, 2023
+
+## Summary of project:
+
+There are 4 parts to this project:
+
+1. **COMPAS-specific questions:** how to compute likelihoods and uncertainties on them which arise because of how COMPAS computes those likelihoods, how large do simulations need to be in order to achieve sufficiently low uncertainties;
+
+2. **How to build surrogate models** for the log-likelihood question over the COMPAS parameter space;
+
+3. **How to do active learning** if we want to iteratively improve the log-likelihood surrogate model;
+
+4. **Using the surrogate model to infer the COMPAS parameters from LVK Data** -- while that's sufficiently trivial with a good likelihood model in hand, there's a potential question of whether/how to incorporate the surrogate model uncertainty into posterior distributions on the parameters.  However, let's leave that for now; simple version is to draw likelihoods for given parameters from the surrogate model including its uncertainty.
+
+**ILYA'S NOTES**
+
+### Notes on uncertainty
+On 1, Ilya did a crude analytical estimate that suggests that the COMPAS-sampling uncertainty in log-likelihood is of the order of the sampling uncertainty in the number of predicted events (detections), as long we are near max log-likelihood.  Avi and Jeff will check that; if true, it should help us understand how many samples we'll need.
+
+
+
+![Screenshot from 2023-12-20 14-01-13](https://github.com/COMPAS-Surrogate/pipeline/assets/15642823/f1b6e2a7-562a-40b5-95c4-bef1c8eee081)
+
+![Screenshot from 2023-12-20 13-59-17](https://github.com/COMPAS-Surrogate/pipeline/assets/15642823/20d81f35-9c9f-4be5-b080-0950ff8aa460)
+
+![Screenshot from 2023-12-20 13-59-32](https://github.com/COMPAS-Surrogate/pipeline/assets/15642823/71e7aea5-79f4-45d2-af75-d02a02370f4a)
+
+
+TAKEAWAY: 
+Bootstraps are always relatively "cheap" because they don't require actual reruns of the full analysis (this will be particularly obvious when we go from varying post-processing MSSF parameters to varying COMPAS C++ model parameters).  But, in general, the fractional accuracy of the bootstrap uncertainty estimate scales as 1/sqrt{N_boostraps}.  **So 100 bootstraps will give you a 10% fractional accuracy of the uncertainty in the quantity of interest due to finite sampling, which should indeed be good enough for our purposes.**
+
+
+### Notes on surrogate
+On 2, Avi tried a few things -- scikit-learn, GPflow, GPJax.  We can use any off-the-shelf tool if it's good enough, doesn't need to be perfect.  Avi seems to like GPJax, so that should be fine.  By the way, I'd also suggest just using point estimates for the mean and standard deviation of the GP predictor for the log-likelihood at any location in the COMPAS parameter space (if doing inference on GP hyper-parameters, as GPJax does, can just pick MAP values).
+
+### Notes on acquisition 
+
+On 3, the question is really what is the best acquisition function.  A proposal based on our conversations and some literature is to use the following:
+
+75% of the time (can play with the fraction), use
+A = exp (-(mu - mu_max)^2/2 sigma^2),
+where mu and sigma are the mean and standard deviation of the GP predictor for log likelihood, and mu_max is its max value;
+25% of the time, use
+A = sigma
+The idea is that most of the time, we are only interested in improving the surrogate model in places where the likelihood has a decent chance of being higher than the currently known maximum; but sometime, to avoid getting stuck, we just want to make more evaluations in places where the surrogate model is particularly uncertain.
+
+Also, I'm thinking that we might want to think of (normalised) A as a probability distribution for drawing the next location for a COMPAS evaluation rather than just using the parameters where A is maximal, again to avoid getting stuck, and perhaps to better prepare for the situation when we'll want to draw the next 100 parameters for evaluation rather than going through 1 step at a time (more efficient in terms of wall time when we have 100 cores available).  Though in that case, we really should think of how to penalise the cost function for proposed parameter space location x_{i+1} based on the new proposals x_1...x_i, which isn't accounted for here.
 
 
 # Sept 5, 2023
