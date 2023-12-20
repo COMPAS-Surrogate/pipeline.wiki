@@ -1,3 +1,5 @@
+:toc:
+
 # Dec 20, 2023
 
 * Chayan, Jeff, Avi chat about project + bring Chayan up to speed
