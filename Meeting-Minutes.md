@@ -30,8 +30,8 @@ The acquisition function needs to be selected/configured to balance the followin
 ### Paper that studies switching acquisition functions:
 
 
-Check out 
-https://arxiv.org/pdf/2211.01455.pdf
+Check out [PI is back! Switching Acquisition Functions
+in Bayesian Optimization](https://arxiv.org/pdf/2211.01455.pdf)
 
 
 
@@ -44,6 +44,12 @@ They use:
 And state:
 > if the properties of the problem to
 > optimize are unknown, switching from EI to PI after 25 % of the budget of surrogate-based evaluations should be favored.
+
+
+
+Related papers:
+* [Self-Adjusting Weighted Expected Improvement for Bayesian Optimization](https://arxiv.org/pdf/2306.04262.pdf)
+* [Mastering the exploration-exploitation trade-off in Bayesian Optimization](https://arxiv.org/abs/2305.08624)
 
 
 # Dec 20, 2023
