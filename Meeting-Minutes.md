@@ -9,18 +9,42 @@ $x_{\rm next} = {\rm GetQuery}(model, data) = {\rm arg max} \alpha(x; model, dat
 
 Where is the next point that maximizes the future value of the model?? 
 
+[check out this lecture](https://youtu.be/C5nqEHpdyoE?si=zIE3ZJffk3lukYkA&t=2781)
 
 
-| | |
-|--|--|
-| Sample(model, x) | Thompson Sampling| 
-| GetTail(model, x, threshold) | PI (probability of improvement) |
-| GetImprovement(model, x, threshold)| EI (expected improvement) |
-| GetQuantile(model, x, quantile) | UCB (upper confidence bound) | 
-| GetEntropy(model, x) | PES (predictive entropy search) | 
+| | | | 
+|--|--|--|
+| Sample(model, x) | Thompson Sampling| Least likely to be stuck at locals, sample GP-posterior, maximumise  sampled function|
+| GetTail(model, x, threshold) | PI (probability of improvement) | Greedy -- local optima, not best for high dimensions, or multimodal distributions |
+| GetImprovement(model, x, threshold)| EI (expected improvement)/EGO | Expectation instead of probability, considered more global than PI |
+| GetQuantile(model, x, quantile) | UCB (upper confidence bound) | The acquisition function 'envelops' max uncertainty/quantile at a region |
+| GetEntropy(model, x) | PES (predictive entropy search) | |
 
 
- 
+The acquisition function needs to be selected/configured to balance the following depending on your task:
+- EXPLOIT: Maximize function f 
+- EXPLORE: "LEARN" function f
+
+<img width="553" alt="Screenshot 2024-01-04 at 3 33 04 pm" src="https://github.com/COMPAS-Surrogate/pipeline/assets/15642823/690af4a4-b914-4b82-a835-1360876015c0">
+
+### Paper that studies switching acquisition functions:
+
+
+Check out 
+https://arxiv.org/pdf/2211.01455.pdf
+
+
+
+They switch between different acquisition functions -- what we want to do!
+
+They use:
+* EI -- explorative AF
+* PI -- exploitative AF
+
+And state:
+> if the properties of the problem to
+> optimize are unknown, switching from EI to PI after 25 % of the budget of surrogate-based evaluations should be favored.
+
 
 # Dec 20, 2023
 
