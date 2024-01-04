@@ -1,5 +1,27 @@
 :toc:
 
+
+# Jan 10, 2024
+
+## Some notes on exploration strategies and acquisition functions
+
+$x_{\rm next} = {\rm GetQuery}(model, data) = {\rm arg max} \alpha(x; model, data)$
+
+Where is the next point that maximizes the future value of the model?? 
+
+
+
+| | |
+|--|--|
+| Sample(model, x) | Thompson Sampling| 
+| GetTail(model, x, threshold) | PI (probability of improvement) |
+| GetImprovement(model, x, threshold)| EI (expected improvement) |
+| GetQuantile(model, x, quantile) | UCB (upper confidence bound) | 
+| GetEntropy(model, x) | PES (predictive entropy search) | 
+
+
+ 
+
 # Dec 20, 2023
 
 * Chayan, Jeff, Avi chat about project + bring Chayan up to speed
