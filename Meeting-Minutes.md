@@ -1,4 +1,3 @@
-:toc:
 
 
 # Jan 10, 2024
@@ -50,6 +49,14 @@ And state:
 Related papers:
 * [Self-Adjusting Weighted Expected Improvement for Bayesian Optimization](https://arxiv.org/pdf/2306.04262.pdf)
 * [Mastering the exploration-exploitation trade-off in Bayesian Optimization](https://arxiv.org/abs/2305.08624)
+
+
+![ei_pi](https://github.com/COMPAS-Surrogate/pipeline/assets/15642823/3f72bb5b-533c-4269-91c3-2622be01d40f)
+![pi](https://github.com/COMPAS-Surrogate/pipeline/assets/15642823/59c3eeea-b799-4ac9-816a-f438181b0652)
+![ei](https://github.com/COMPAS-Surrogate/pipeline/assets/15642823/35559cc3-7fc4-4e59-b769-539fd7d72282)
+![2d](https://github.com/COMPAS-Surrogate/pipeline/assets/15642823/79e0f6b5-f7af-437c-8c5e-6185fadfecb6)
+
+
 
 
 # Dec 20, 2023
