@@ -57,6 +57,7 @@ Related papers:
 ![2d](https://github.com/COMPAS-Surrogate/pipeline/assets/15642823/79e0f6b5-f7af-437c-8c5e-6185fadfecb6)
 
 
+#### 'Regret' plot
 This is a 'regret' plot looking at different acquisition functions. The red line marks the LnL when using the 'true' parameters. 
 ![regret](https://github.com/COMPAS-Surrogate/pipeline/assets/15642823/29081402-e576-40a6-a845-4ebb10c7d67d)
 
