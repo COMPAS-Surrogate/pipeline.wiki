@@ -1,4 +1,31 @@
+# Jan 31st, 2024
 
+## Ilya's notes on LnL uncertainty:
+```
+What is the expected level of fluctuation in the log likelihood due to statistical sampling errors?
+We can think of the likelihood as a product of likelihoods of the observed count of events c_i given Poisson predictions n_i for the count of events in each bin i in Mchirp-redshift space.  Thus, the log likelihood is the sum of log likelihoods over each bin.  The Poisson likelihood in each bin is
+
+L_i = exp(-n_i) n_i^c_i / c_i!
+
+Ignoring the denominator (which depends only on data, and is thus a normalisation constant),
+log L_i = -n_i + c_i log n_i.
+
+Then the total log likelihood is
+log L = - \sum_i n_i + \sum_i c_i log n_i.
+
+Suppose there is an error d_i in the predicted counts in each bin due to sampling uncertainties.  Assume d_i << n_i; then
+log (n_i+d_i) = log(n_i) log(1+d_i/n_i) ~ log(n_i) (1+ d_i/n_i - (1/2) (d_i/n_i)^2 + ...).
+
+The associated error in log L will then be
+d log L ~ - \sum_i d_i + \sum_i c_i (d_i/n_i) log n_i + ... = - \sum_i d_i + \sum_i d_i (c_i/n_i) log n_i + ...
+
+The first term is easy: it's just the fluctuation in the total number of expected detections due to finite sampling accuracy.
+For a given i, the second term can generally be larger than the first term, i.e., (c_i/n_i) log n_i can be larger than 1.  However, the total contribution of the first term will generally be of the same order or greater than the second term, because of the stochastic nature of the second term (the number of observations in some bins exceeds expectations while there are too few observations in other bins).
+To see this, let's include some assumptions which aren't necessary but which will simplify the argument, and consider two extreme regimes.  The additional assumptions are that d_i and n_i are the same in all K bins, i.e., n_i=N/K and d_i = D/K. Let's further suppose we are evaluating the likelihood at the true model parameters, so that all c_i are independently drawn from a Poisson distribution with expectation value N/K.   The two regimes we will consider are (a) n_i = N/K ~ a few and (b) n_i = N/K \ll 1.  In both regimes, the first term sums up to D.
+
+In regime (a), we expect that c_i have a scatter of \sqrt{N/K} around the expectation value of N/K.  Typically, sqrt(K) of the elements in the second term will be too large (or too small). The second term will then have a typical value of sqrt(K) (D/K) log(N/K).   Thus, the second term is of order the first term times log(N/K) / sqrt(K).  As long as the number of bins is sufficiently large that sqrt(K) > log(N/K), the first term dominates or sets the expected size of the fluctuation in log L.
+In regime (b), we expect that the bins are sufficiently finely pixellated so that the number of expected detections in any one bin is small, n_i = N/K \ll 1.  Then, c_i should all be either zero or 1.  When they are zero, the pixels contribute nothing to the second term.  The total number of pixels we expect to contribute is ~N.  The second term is thus N ((D/K) / (N/K)) log (N/K) ~ D log(N/K).  While the second term can then be a factor of |log(N/K)| larger than the first term, this is only a logarithmic scaling.  Moreover, it is really the effective K (the number of pixels containing the majority of the expectation value) that should be used here.  Thus, as long as the effective K is not too many orders of magnitude larger than N, it's still safe to say that the fluctuation in log L from statistical sampling uncertainty is no more than a few times (log(N/Keff), to be precise) larger than the statistical uncertainty in the total number of expected detections.
+```
 
 # Jan 10, 2024
 
