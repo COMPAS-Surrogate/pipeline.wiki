@@ -5,6 +5,16 @@
 # Jan 31st, 2024
 **Meeting with Jeff, Ilya, Chayan, Avi**
 
+## different threads for this project:
+1. how good of a LnL estimate do we need? What is the correct tradeoff between making COMPAS calls (1000 points in parameter space with high fidelity), and surrogate modeling
+2. Best way to create an acquisition function? 
+
+
+
+Avi: Do we really need a LnL surrogate or more just an active learning method to find 'interesting' regions of parameter space? 
+
+
+
 | | | |
 |--|--|--|
 |![bo_metrics_round99] |![eval_round99] |![func_round99] |
