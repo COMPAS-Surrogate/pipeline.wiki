@@ -5,6 +5,15 @@
 # Jan 31st, 2024
 **Meeting with Jeff, Ilya, Chayan, Avi**
 
+## NExt steps:
+
+- Assume COMPAS run producing the 'correct' universe 
+- making regret plot with both surrogate and tru LnL 
+- can we zoom into main region -- meaningful posteriors?
+
+
+
+
 ## different threads for this project:
 1. how good of a LnL estimate do we need? What is the correct tradeoff between making COMPAS calls (1000 points in parameter space with high fidelity), and surrogate modeling
 2. Best way to create an acquisition function? 
