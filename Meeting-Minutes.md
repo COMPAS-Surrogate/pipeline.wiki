@@ -9,6 +9,7 @@
 1. how good of a LnL estimate do we need? What is the correct tradeoff between making COMPAS calls (1000 points in parameter space with high fidelity), and surrogate modeling
 2. Best way to create an acquisition function? 
 
+Jeff: How do we choose best 'x' for acquisition -- can we use covarience 
 
 
 Avi: Do we really need a LnL surrogate or more just an active learning method to find 'interesting' regions of parameter space? 
