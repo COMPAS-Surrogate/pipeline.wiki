@@ -1,4 +1,29 @@
+
+
+
+
 # Jan 31st, 2024
+**Meeting with Jeff, Ilya, Chayan, Avi**
+
+| | | |
+|--|--|--|
+|![bo_metrics_round99] |![eval_round99] |![func_round99] |
+
+[bo_metrics_round99]:https://github.com/COMPAS-Surrogate/pipeline/assets/15642823/b37d60ab-f764-4cf5-8455-1069b61a2589
+[eval_round99]:https://github.com/COMPAS-Surrogate/pipeline/assets/15642823/5951b00b-36ec-42ab-b4ca-89a765ea5902
+[func_round99]:https://github.com/COMPAS-Surrogate/pipeline/assets/15642823/8106be2c-7080-4e3f-9bd7-e536ba61459c
+
+
+Ilya: 
+-  I think we ultimately want to zoom in, a lot.  A difference of even 100 in ln likelihood, which is about the most I can resolve on this plot, means these parameters are 10^{43} times more/less likely -- that's huge, and would mean the parameters in question are far outside any credible interval of interest.
+
+- Are lnL NANs because you are multiplying / dividing by numbers that are too large / small?  Sometimes it's a question of offsetting things relative to some suitable fixed value rather than computing absolute likelihoods.
+
+<img width="1007" alt="Screenshot 2024-01-31 at 10 50 09 am" src="https://github.com/COMPAS-Surrogate/pipeline/assets/15642823/30750f50-09d4-4e78-9552-b37aaa543b8b">
+
+
+
+
 
 ## Ilya's notes on LnL uncertainty:
 ```
