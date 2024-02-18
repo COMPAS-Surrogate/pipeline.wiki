@@ -8,6 +8,8 @@
 - difference between current and Maximum lnl off all points sampled (don't know ground truth, but we do know max LnL amongst all points) 
 - everything relative to MaxLnL
 
+- LnL Nans: maybe because of small numbers --> Maybe I have lots of observations -- fewer detections will help avoid the nans
+
 ## Summary
 
 - [Example of 'minimum' LnL training points and model predictions over iterations](https://compas-surrogate.github.io/lnl_surrogate/README.html)
