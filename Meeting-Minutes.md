@@ -8,7 +8,8 @@
 - difference between current and Maximum lnl off all points sampled (don't know ground truth, but we do know max LnL amongst all points) 
 - everything relative to MaxLnL
 
-- LnL Nans: maybe because of small numbers --> Maybe I have lots of observations -- fewer detections will help avoid the nans
+- LnL Nans: maybe because of small numbers --> Maybe I have lots of observations -- fewer detections will help avoid the nans -- right now we are using N-bbh = 1K, will this get fixed temporarily with N-bbh = 10s? 
+
 
 ## Summary
 
