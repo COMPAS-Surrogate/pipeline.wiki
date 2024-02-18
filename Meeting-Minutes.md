@@ -5,6 +5,7 @@
 ## Todos:
 
 - Multimodal lnl distribution -- one bigger, one smaller peak (start at smaller peak), see if the different acquisition functions reach the higher peak. 
+- difference between current and Maximum lnl off all points sampled
 
 ## Summary
 
