@@ -35,7 +35,8 @@ Params are `aSF, dSF`
 ## Questions:
 
 - Posterior from LnL -- do I need to sample, or just `LnL * prior`?
-
+- using ilya's analytical Unc
+- stopping criteria for BayesOpt?
 
 
 
