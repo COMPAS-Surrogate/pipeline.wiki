@@ -7,6 +7,10 @@
 - [1D sf example](https://compas-surrogate.github.io/pipeline/studies/1D/1D.html)
 The 'errors' are much larger... hmm
 
+- [2D sf example](https://github.com/COMPAS-Surrogate/pipeline/blob/main/scripts/two_dim/bo_v2.py)... sorry, forgot to include model predictions!
+![lnl_error](https://github.com/COMPAS-Surrogate/pipeline/assets/15642823/7ef87183-c62f-4c45-b23c-5990d91256af)
+
+
 ## Questions:
 
 - Posterior from LnL -- do I need to sample, or just `LnL * prior`?
