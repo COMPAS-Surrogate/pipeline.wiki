@@ -10,6 +10,10 @@ The 'errors' are much larger... hmm
 - [2D sf example](https://github.com/COMPAS-Surrogate/pipeline/blob/main/scripts/two_dim/bo_v2.py)... sorry, forgot to include model predictions!
 ![lnl_error](https://github.com/COMPAS-Surrogate/pipeline/assets/15642823/7ef87183-c62f-4c45-b23c-5990d91256af)
 
+Params are `aSF, dSF`
+![round_round3](https://github.com/COMPAS-Surrogate/pipeline/assets/15642823/e86bad5b-fad4-4684-8913-5e92ff0c660a)
+
+
 
 ## Questions:
 
