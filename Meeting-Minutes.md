@@ -11,6 +11,9 @@
 - LnL Nans: maybe because of small numbers --> Maybe I have lots of observations -- fewer detections will help avoid the nans -- right now we are using N-bbh = 1K, will this get fixed temporarily with N-bbh = 10s? 
 
 - Test generation of Posteriors (with 1D multimodal thing)
+   - Use MCMC + surrogate LnL 
+        - When using uncertainty: If LnL: 25 +/- 2 (then we draw LnL from `Norm(25, sigma=2)`) 
+        - When not using uncertainty: just take the surrogate Mean
    - compare analytical with surrogate posterior
    - make a PP-plot, 
 
