@@ -10,7 +10,11 @@
 
 - LnL Nans: maybe because of small numbers --> Maybe I have lots of observations -- fewer detections will help avoid the nans -- right now we are using N-bbh = 1K, will this get fixed temporarily with N-bbh = 10s? 
 
-- Test generation of Posteriors -- make a PP-plot 
+- Test generation of Posteriors (with 1D multimodal thing)
+   - compare analytical with surrogate posterior
+   - make a PP-plot, 
+
+- 
 
 ## Summary
 
