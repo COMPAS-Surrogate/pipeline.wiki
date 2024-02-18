@@ -1,6 +1,13 @@
 # Feb 19th, 2024
 **Meeting with Jeff, Ilya, Chayan, Avi**
 
+
+## Todos:
+
+- Multimodal lnl distribution -- one bigger, one smaller peak (start at smaller peak), see if the different acquisition functions reach the higher peak. 
+
+## Summary
+
 - [Example of 'minimum' LnL training points and model predictions over iterations](https://compas-surrogate.github.io/lnl_surrogate/README.html)
 ![](https://raw.githubusercontent.com/COMPAS-Surrogate/lnl_surrogate/main/docs/studies/regret.png)
 
