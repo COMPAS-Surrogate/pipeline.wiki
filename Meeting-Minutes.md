@@ -1,3 +1,18 @@
+# Feb 19th, 2024
+**Meeting with Jeff, Ilya, Chayan, Avi**
+
+- [Example of 'minimum' LnL training points and model predictions over iterations](https://compas-surrogate.github.io/lnl_surrogate/README.html)
+![](https://raw.githubusercontent.com/COMPAS-Surrogate/lnl_surrogate/main/docs/studies/regret.png)
+
+- [1D sf example](https://compas-surrogate.github.io/pipeline/studies/1D/1D.html)
+The 'errors' are much larger... hmm
+
+## Questions:
+
+- Posterior from LnL -- do I need to sample, or just `LnL * prior`?
+
+
+
 
 
 
