@@ -14,7 +14,10 @@
    - compare analytical with surrogate posterior
    - make a PP-plot, 
 
-- 
+- Diagnostic plot: 
+   - When we have  analytical: KL div between true posterior (analytical) + surrogate Posterior
+   - For COMPAS: KL div between _best_ posterior (ie after 10000 iterations) + current posterior
+ 
 
 ## Summary
 
