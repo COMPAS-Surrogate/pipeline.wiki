@@ -5,7 +5,13 @@
 Likelihood equation:
 $$\log L(D|\lambda) = \log L_{\rm Poisson}(N_{obs}|\lambda) + \sum^{N_{obs}} \log p(D_i | \lambda)$$
 
-$$\log L_{\rm Poisson}(N_{obs}|\lambda)  = N_{obs} \log(N_{model}(\lambda))-N_{model}(\lambda)$$
+Poisson LnL:
+$$\log L_{\rm Poisson}(N_{obs}|\lambda) \propto N_{obs} \log(N_{model}(\lambda))-N_{model}(\lambda)$$
+
+(Note -- we ignore terms that depend on the data only. These disappear on normalisation, such as log(Nobs!) and permutation coefficients.)
+
+Grid LnL:
+$ p(D_i | \lambda) = p(z=z_i, M_c=M_c,i|\lambda)$
 
 
 <details>
