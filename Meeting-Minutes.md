@@ -132,6 +132,8 @@ The `self.n_detections(duration)`-->  0 leading to the nan
 
 </details>
 
+is my Current fix valid: `prob_of_mcz`--> 0 if $N_{model}==0$?  
+
 
 ### Multimodal 1d Gaussian
 
