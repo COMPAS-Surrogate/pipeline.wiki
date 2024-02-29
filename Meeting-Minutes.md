@@ -2,6 +2,103 @@
 
 ### LnL nans 
 
+Likelihood equation:
+$$\log L(D|\lambda) = \log L_{\rm Poisson}(N_{obs}|\lambda) + \sum^{N_{obs}} \log p(D_i | \lambda)$$
+
+$$\log L_{\rm Poisson}(N_{obs}|\lambda)  = N_{obs} \log(N_{model}(\lambda))-N_{model}(\lambda)$$
+
+
+<details>
+<summary>To reproduce nan:</summary>
+
+
+```python
+    lnl, unc = McZGrid.lnl(
+        mcz_obs=mock_data.observations.mcz,
+        duration=1,
+        compas_h5_path=mock_data.compas_filename,
+        sf_sample=dict(aSF=0.01, dSF=4.70, mu_z=-0.01, sigma0=0.0),
+        n_bootstraps=0,
+        save_plots=True,
+        outdir=f"{tmp_path}/nan_lnl"
+    )
+```
+
+
+</details>
+
+
+
+
+<details>
+<summary>Code for section with Nan:</summary>
+
+```python
+
+
+def ln_poisson_likelihood(
+    n_obs: int, n_model: int, ignore_factorial=True
+) -> float:
+    """
+    Computes LnL(N_obs | N_model) = N_obs * ln(N_model) - N_model - ln(N_obs!)
+
+    :param n_obs: number of observed events
+    :param n_model: number of events predicted by the model
+    :param ignore_factorial: ignore the factorial term in the likelihood
+
+    # TODO: Why are we ignoring the factorial term?? It was in Ilya's notes from 2023, but unsure why...
+
+    :return: the log likelihood
+    """
+    if n_model <= 0:
+        return -np.inf
+    lnl = n_obs * np.log(n_model) - n_model
+
+    if ignore_factorial is False:
+        lnl += -np.log(np.math.factorial(n_obs))
+
+    return lnl
+
+
+
+
+
+
+def ln_mcz_grid_likelihood(
+    mcz_obs: np.ndarray, model_prob_func: Callable
+) -> float:
+    """
+    Computes LnL(mc, z | model) = sum_i  ln p(mc_i, z_i | model)     (for N_obs events)
+    :param mcz_obs: [[mc,z], [mc,z], ...] Array of observed mc and z values for each event (exact measurement)
+    :param model_prob_func: model_func(mc,z) -> prob(mc_i, z_i | model)
+    :return:
+    """
+    return np.sum([np.log(model_prob_func(mc, z)) for mc, z in mcz_obs])
+
+
+...
+
+
+    def prob_of_mcz(self, mc: float, z: float, duration: float = 1.0) -> float:
+        mc_bin, z_bin = self.get_matrix_bin_idx(mc, z)
+        return self.rate_matrix[mc_bin, z_bin] / self.n_detections(duration)
+
+
+
+
+# FINALLY: 
+lnl = poisson_lnl + mcz_lnl
+
+```
+
+
+
+
+The `self.n_detections(duration)`-->  0 leading to the nan
+
+
+</details>
+
 
 ### Multimodal 1d Gaussian
 
