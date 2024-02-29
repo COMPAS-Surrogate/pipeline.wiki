@@ -11,7 +11,7 @@ $$\log L_{\rm Poisson}(N_{obs}|\lambda) \propto N_{obs} \log(N_{model}(\lambda))
 (Note -- we ignore terms that depend on the data only. These disappear on normalisation, such as log(Nobs!) and permutation coefficients.)
 
 Grid LnL:
-$ p(D_i | \lambda) = p(z=z_i, M_c=M_c,i|\lambda)$
+$$p(D_i | \lambda) = p(z=z_i, M_c=M_c,i|\lambda)$$
 
 
 <details>
