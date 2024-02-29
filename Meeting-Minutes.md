@@ -14,6 +14,33 @@ Grid LnL:
 $$p(D_i | \lambda) = p(z=z_i, M_c=M_c,i|\lambda)$$
 
 
+My bug was in the `Grid LnL` --> Im getting Nans when using ~1000 BBHs and even ~10 BBHs:
+
+| | |
+|--|--|
+|![plot_n16_bbh_population] | ![plot_n1372_bbh_population]|
+
+
+`(aSF=0.01, dSF=4.70, mu_z=-0.01, sigma0=0.0)`
+![plot_cosmo_0 010_2 770_2 900_4 700_0 035_-0 230](https://github.com/COMPAS-Surrogate/pipeline/assets/15642823/7b7bfb06-54f4-43b0-ad0a-3223ac2564b2)
+
+Priors
+```
+    muz=[-0.5, -0.001],  # Jeff's alpha
+    sigma0=[0.1, 0.6],  # Jeff's sigma
+    aSF=[0.005, 0.015],
+    dSF=[4.2, 5.2],
+
+```
+
+
+[plot_n16_bbh_population]:https://github.com/COMPAS-Surrogate/pipeline/assets/15642823/ad25dd2f-e7d9-428f-afcd-265c578dfaff
+[plot_n1372_bbh_population]:https://github.com/COMPAS-Surrogate/pipeline/assets/15642823/2b256a77-3ccd-4685-aef0-126d5efb5483
+
+
+
+
+
 <details>
 <summary>To reproduce nan:</summary>
 
