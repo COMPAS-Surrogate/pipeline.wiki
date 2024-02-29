@@ -1,3 +1,20 @@
+## March XX, 2024
+
+### LnL nans 
+
+
+### Multimodal 1d Gaussian
+
+#### Basic test
+
+#### Posterior generation
+
+#### PP-Plot
+
+
+
+
+
 # Feb 19th, 2024
 **Meeting with Jeff, Ilya, Chayan, Avi**
 
